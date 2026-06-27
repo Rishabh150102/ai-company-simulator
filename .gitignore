@@ -1,0 +1,37 @@
+# --- Node.js / Frontend ---
+node_modules/
+.next/
+
+# --- Python / Backend ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Databases ---
+*.db
+*.sqlite
+*.sqlite3
+game.db
+
+# --- Environment Variables ---
+.env
+.env.*
+!.env.example
+
+# --- Logs & Debugging ---
+*.log
+npm-debug.log*
+
+# --- OS & IDEs ---
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
