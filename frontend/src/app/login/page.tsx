@@ -42,52 +42,56 @@ export default function Login() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8 md:p-24 bg-gray-50">
-      <div className="w-full max-w-sm bg-white p-8 rounded shadow-sm border">
-        <h1 className="text-2xl font-bold mb-6 text-center text-gray-900">
-          {isSignUp ? 'Create an Account' : 'Welcome Back'}
+    <main className="flex min-h-screen flex-col items-center justify-center p-6 relative overflow-hidden">
+      {/* Background Decorative Elements */}
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[var(--neon-green)] rounded-full mix-blend-screen filter blur-[100px] opacity-10 animate-pulse-slow"></div>
+      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-[var(--neon-blue)] rounded-full mix-blend-screen filter blur-[100px] opacity-10 animate-pulse-slow" style={{ animationDelay: '1.5s' }}></div>
+
+      <div className="glass-panel p-6 sm:p-10 z-10 w-full max-w-sm flex flex-col items-center text-center shadow-2xl border-t-[var(--neon-green)] border-t-2 relative">
+        <h1 className="text-2xl md:text-3xl font-bold mb-6 display-font bg-clip-text text-transparent bg-gradient-to-r from-[var(--neon-green)] to-[var(--neon-blue)]">
+          {isSignUp ? 'Initialize Access' : 'System Login'}
         </h1>
 
-        <form onSubmit={handleAuth} className="flex flex-col gap-4">
+        <form onSubmit={handleAuth} className="flex flex-col gap-5 w-full text-left">
           <div>
-            <label className="block text-sm font-medium mb-1 text-gray-700">Email</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--neon-green)] mb-2">Network Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border p-2 rounded text-black"
+              className="w-full bg-black/50 border border-gray-700 p-4 rounded-lg text-white focus:outline-none focus:border-[var(--neon-green)] focus:ring-1 focus:ring-[var(--neon-green)] transition-all min-h-[44px]"
               required
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1 text-gray-700">Password</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--neon-green)] mb-2">Access Key</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border p-2 rounded text-black"
+              className="w-full bg-black/50 border border-gray-700 p-4 rounded-lg text-white focus:outline-none focus:border-[var(--neon-green)] focus:ring-1 focus:ring-[var(--neon-green)] transition-all min-h-[44px]"
               required
             />
           </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-red-400 text-sm bg-red-900/30 p-2 rounded border border-red-800 break-words">{error}</p>}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full px-4 py-2 bg-blue-600 text-white rounded font-medium disabled:opacity-50"
+            className="group relative w-full px-4 py-4 min-h-[44px] mt-2 bg-transparent border-2 border-[var(--neon-green)] text-[var(--neon-green)] font-bold rounded-lg overflow-hidden transition-all hover:bg-[var(--neon-green)] hover:text-black hover:shadow-[0_0_20px_var(--neon-green)] disabled:border-gray-600 disabled:text-gray-600 disabled:hover:bg-transparent disabled:hover:shadow-none"
           >
-            {loading ? 'Processing...' : (isSignUp ? 'Sign Up' : 'Log In')}
+            <span className="relative z-10">{loading ? 'AUTHENTICATING...' : (isSignUp ? 'AUTHORIZE SIGN UP' : 'ESTABLISH CONNECTION')}</span>
           </button>
         </form>
 
-        <p className="mt-4 text-sm text-center text-gray-600">
-          {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
+        <p className="mt-6 text-sm text-center text-gray-400 font-light">
+          {isSignUp ? 'Already registered?' : "Need network access?"}{' '}
           <button
             onClick={() => setIsSignUp(!isSignUp)}
-            className="text-blue-600 hover:underline"
+            className="text-[var(--neon-green)] hover:text-white transition-colors"
           >
-            {isSignUp ? 'Log In' : 'Sign Up'}
+            {isSignUp ? 'Login' : 'Sign Up'}
           </button>
         </p>
       </div>

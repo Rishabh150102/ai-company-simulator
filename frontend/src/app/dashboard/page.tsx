@@ -79,43 +79,53 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gray-50">
-        <p className="text-gray-500">Loading dashboard...</p>
+      <main className="flex min-h-screen items-center justify-center relative overflow-hidden">
+        {/* Background Decorative Elements */}
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[var(--neon-green)] rounded-full mix-blend-screen filter blur-[100px] opacity-10 animate-pulse-slow"></div>
+        <p className="text-[var(--neon-green)] font-mono animate-pulse">Initializing System...</p>
       </main>
     );
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center p-8 md:p-24 bg-gray-50">
-      <div className="w-full max-w-2xl flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <div className="flex gap-2">
-          <Link href="/leaderboard" className="text-sm px-3 py-1 bg-blue-100 hover:bg-blue-200 text-blue-800 rounded">
+    <main className="flex min-h-screen flex-col items-center p-6 md:p-12 relative overflow-hidden">
+      {/* Background Decorative Elements */}
+      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[var(--neon-blue)] rounded-full mix-blend-screen filter blur-[120px] opacity-10 animate-pulse-slow"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-[var(--neon-purple)] rounded-full mix-blend-screen filter blur-[120px] opacity-10 animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
+
+      <div className="w-full max-w-4xl flex flex-col md:flex-row justify-between items-center gap-y-4 mb-8 z-10">
+        <h1 className="text-4xl font-bold display-font bg-clip-text text-transparent bg-gradient-to-r from-[var(--neon-blue)] to-[var(--neon-purple)] text-center md:text-left">
+          Operations
+        </h1>
+        <div className="flex flex-wrap justify-center md:justify-end gap-3 w-full md:w-auto">
+          <Link href="/leaderboard" className="text-xs font-bold uppercase tracking-wider px-4 py-2 border border-[var(--neon-blue)] text-[var(--neon-blue)] hover:bg-[var(--neon-blue)] hover:text-black transition-colors rounded">
             Leaderboard
           </Link>
           <button 
             onClick={() => { loadCompany(); setError(''); }}
-            className="text-sm px-3 py-1 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded"
+            className="text-xs font-bold uppercase tracking-wider px-4 py-2 border border-gray-600 text-gray-300 hover:border-white hover:text-white transition-colors rounded"
           >
-            Refresh
+            Sync State
           </button>
           <button 
             onClick={async () => { await supabase.auth.signOut(); router.push('/login'); }}
-            className="text-sm px-3 py-1 bg-red-100 hover:bg-red-200 text-red-800 rounded"
+            className="text-xs font-bold uppercase tracking-wider px-4 py-2 border border-red-500 text-red-500 hover:bg-red-500 hover:text-white transition-colors rounded"
           >
-            Logout
+            Disconnect
           </button>
         </div>
       </div>
       
       {error && (
-        <div className="w-full max-w-2xl mb-4 p-4 bg-red-100 text-red-700 rounded border border-red-200">
-          {error}
+        <div className="w-full max-w-4xl mb-6 p-4 bg-red-900/40 text-red-400 rounded border border-red-700 z-10">
+          <span className="font-bold">SYSTEM ERROR:</span> {error}
         </div>
       )}
 
-      <DashboardUI company={company} />
-      <ActionButtons onAction={handleAction} loading={actionLoading} company={company} />
+      <div className="z-10 w-full max-w-4xl flex flex-col items-center">
+        <DashboardUI company={company} />
+        <ActionButtons onAction={handleAction} loading={actionLoading} company={company} />
+      </div>
     </main>
   );
 }
