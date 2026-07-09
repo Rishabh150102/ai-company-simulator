@@ -12,7 +12,7 @@ app = FastAPI(title="AI Company Simulator API")
 origins = [
     "http://localhost:3000",
     "http://localhost:5173",
-    "ai-company-simulator-ten.vercel.app"
+    "https://ai-company-simulator-ten.vercel.app"
 ]
 
 if settings.FRONTEND_URL:
